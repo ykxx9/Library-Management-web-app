@@ -1,23 +1,27 @@
-<h2>Issue BOOK</h2>
-
-<form method="GET">
-    <label>Book-ID</label>
-    <br>
-    <input type="number" name="book_id">
-    <br>
-    <br>
+{% extends "base.html" %}
+{% block content %}
+<h2>Issue Book</h2>
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+<form class="form-box" method="POST">
+    <label>Book</label>
+    {% if books %}
+    <select name="book_id" required>
+        {% for book in books %}
+        <option value="{{ book['id'] }}">{{ book['id'] }} — {{ book['title'] }} ({{ book['quantity'] }} available)</option>
+        {% endfor %}
+    </select>
+    {% else %}
+    <input type="number" name="book_id" placeholder="Enter Book ID" required>
+    {% endif %}
 
     <label>Issue To</label>
-    <br>
-    <input type="text" name="issued_to">
-    <br>
-    <br>
+    <input type="text" name="issued_to" required>
 
-    <label>Date</label>
-    <br>
-    <input type="text" name="issue_date">
-    <br>
-    <br>
+    <label>Issue Date</label>
+    <input type="date" name="issue_date" value="{{ today }}" required>
 
-    <button type="submit">ISSUE</button>
+    <button type="submit">Issue Book</button>
 </form>
+{% endblock %}

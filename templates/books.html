@@ -1,7 +1,32 @@
-<h2>ALL BOOKS</h2>
-
-<ul>
-    {% for book in books %}
-        <li>{{book["title"]}} - {{book["author"]}} ({{book["quantity"]}})</li>
-    {% endfor %}
-</ul>
+{% extends "base.html" %}
+{% block content %}
+<h2>All Books</h2>
+{% if books %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Available Copies</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book["id"] }}</td>
+            <td>{{ book["title"] }}</td>
+            <td>{{ book["author"] }}</td>
+            <td>{{ book["quantity"] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No books added yet.</p>
+{% endif %}
+<div class="actions">
+    <a class="btn" href="{{ url_for('add_book') }}">Add Book</a>
+    <a class="btn btn-secondary" href="{{ url_for('issue_book') }}">Issue Book</a>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Library Overview</h1>
+<div class="stats">
+    <div class="stat-card">
+        <div class="num">{{ total_books }}</div>
+        <div class="label">Book Titles</div>
+    </div>
+    <div class="stat-card">
+        <div class="num">{{ total_copies }}</div>
+        <div class="label">Available Copies</div>
+    </div>
+    <div class="stat-card">
+        <div class="num">{{ active_issues }}</div>
+        <div class="label">Currently Issued</div>
+    </div>
+</div>
+<div class="actions">
+    <a class="btn" href="{{ url_for('books') }}">View Books</a>
+    <a class="btn" href="{{ url_for('add_book') }}">Add Book</a>
+    <a class="btn btn-secondary" href="{{ url_for('issue_book') }}">Issue Book</a>
+    <a class="btn btn-secondary" href="{{ url_for('issues') }}">Issued / Return Books</a>
+</div>
+{% endblock %}

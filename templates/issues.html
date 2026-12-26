@@ -1,7 +1,44 @@
-<h2>ALL ISSUED BOOKS</h2>
-
-<ul>
-    {% for book in issued_book %}
-        <li>{{book["book_id"]}} - {{book["issued_to"]}} ({{book["issued_book"]}})</li>
-    {% endfor %}
-</ul>
+{% extends "base.html" %}
+{% block content %}
+<h2>Issued Books</h2>
+{% if issues %}
+<table>
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Issued To</th>
+            <th>Issue Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for issue in issues %}
+        <tr>
+            <td>#{{ issue["book_id"] }} {{ issue["book_title"] or "" }}</td>
+            <td>{{ issue["issued_to"] }}</td>
+            <td>{{ issue["issue_date"] }}</td>
+            <td>
+                {% if issue["returned"] %}
+                    <span class="badge badge-returned">Returned ({{ issue["return_date"] }})</span>
+                {% else %}
+                    <span class="badge badge-issued">Issued</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not issue["returned"] %}
+                <form action="{{ url_for('return_book', issue_id=issue['id']) }}" method="POST" style="margin:0;">
+                    <button class="btn-return" type="submit">Return</button>
+                </form>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No books have been issued yet.</p>
+{% endif %}
+{% endblock %}
