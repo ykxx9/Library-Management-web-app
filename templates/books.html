@@ -1,0 +1,7 @@
+<h2>ALL BOOKS</h2>
+
+<ul>
+    {% for book in books %}
+        <li>{{book["title"]}} - {{book["author"]}} ({{book["quantity"]}})</li>
+    {% endfor %}
+</ul>

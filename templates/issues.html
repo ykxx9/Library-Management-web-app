@@ -1,0 +1,7 @@
+<h2>ALL ISSUED BOOKS</h2>
+
+<ul>
+    {% for book in issued_book %}
+        <li>{{book["book_id"]}} - {{book["issued_to"]}} ({{book["issued_book"]}})</li>
+    {% endfor %}
+</ul>
