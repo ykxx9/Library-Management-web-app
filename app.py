@@ -1,10 +1,13 @@
 from flask import Flask, render_template, request, redirect, url_for
 from datetime import date
+import os
 import sqlite3
+
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "library.db")
 
 
 def get_db_connection():
-    cnx = sqlite3.connect("library.db")
+    cnx = sqlite3.connect(DB_PATH)
     cnx.row_factory = sqlite3.Row
     return cnx
 
@@ -35,6 +38,13 @@ def init_db():
         cnx.execute("ALTER TABLE issued_books ADD COLUMN returned INTEGER NOT NULL DEFAULT 0")
     if "return_date" not in cols:
         cnx.execute("ALTER TABLE issued_books ADD COLUMN return_date TEXT")
+    if cnx.execute("SELECT COUNT(*) FROM books").fetchone()[0] == 0:
+        cnx.executemany(
+            "INSERT INTO books(title, author, quantity) VALUES(?, ?, ?)",
+            [("The C Programming Language", "Kernighan & Ritchie", 3),
+             ("Introduction to Algorithms", "Cormen et al.", 2),
+             ("Clean Code", "Robert C. Martin", 4)],
+        )
     cnx.commit()
     cnx.close()
 
@@ -87,7 +97,7 @@ def add_book():
     if request.method == "POST":
         title = request.form["title"].strip()
         author = request.form["author"].strip()
-        quantity = int(request.form["quantity"])
+        quantity = request.form.get("quantity", -1, type=int)
 
         if not title or not author or quantity < 0:
             return render_template("add_book.html", error="Please enter valid book details.")
@@ -118,6 +128,15 @@ def issue_book():
             "SELECT quantity FROM books WHERE id = ?;",
             (book_id,),
         ).fetchone()
+
+        if not issued_to:
+            cnx.close()
+            return render_template(
+                "issue_book.html",
+                books=available_books,
+                today=date.today().isoformat(),
+                error="Enter who the book is issued to.",
+            )
 
         if quantity is None:
             cnx.close()
@@ -178,4 +197,4 @@ def return_book(issue_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=16080)
+    app.run(port=int(os.getenv("PORT", 16080)), debug=os.getenv("FLASK_DEBUG") == "1")

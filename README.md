@@ -1,23 +1,30 @@
-# Library-Management-web-app
+# Library Management Web App
 
-A simple web-based library management system built using Flask and SQLite.
+A simple library app to add books, issue them and take them back.
 
 ## Features
-- View library overview and book inventory
-- Add new books with author and copy count
-- Issue available books to borrowers (decrements available quantity)
-- Return issued books (marks returned with date and restores available quantity)
 
-## Tech Stack
-- Python
-- Flask
-- SQLite
-- HTML / CSS
+- Overview of titles, copies and books out
+- Add books
+- Issue a book (available copies go down)
+- Return a book (copies go back up)
 
-## How to Run
+## Built with
+
+Python, Flask, SQLite, HTML, CSS
+
+## Run locally
+
 ```bash
+git clone https://github.com/ykxx9/Library-Management-web-app.git
+cd Library-Management-web-app
 pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:16080` in your browser.
+Then open http://127.0.0.1:16080
+
+## Good to know
+
+- No login: anyone can use the demo.
+- This is a demo. Data is stored in SQLite and resets when the app is redeployed.
